@@ -1,8 +1,9 @@
 %{
 #include <stdio.h>
 #define AFFICHER(nom) printf("Ligne %d : %s(%s)\n", yylineno, nom, yytext)
+int erreurs = 0;
 %}
-%option noyywrap yylineno
+%option noyywrap yylineno nounput noinput
 %%
 "Algorithme"    { AFFICHER("ALGORITHME"); }
 "Variables"     { AFFICHER("VARIABLES"); }
@@ -22,17 +23,27 @@
 "Lire"          { AFFICHER("LIRE"); }
 "Ecrire"        { AFFICHER("ECRIRE"); }
 
-[0-9]+"."[0-9]+         { AFFICHER("NB_REEL"); }
-[0-9]+                  { AFFICHER("NB_ENTIER"); }
+[0-9]+"."[0-9]+         { AFFICHER("REEL"); }
+[0-9]+                  { AFFICHER("ENTIER"); }
 [a-zA-Z_][a-zA-Z0-9_]*  { AFFICHER("IDENTIFIANT"); }
 \"[^"\n]*\"             { AFFICHER("CHAINE"); }
 
-"<-"            { AFFICHER("AFFECTATION"); }
+"<-"                         { AFFICHER("AFFECTATION"); }
 "<="|">="|"<>"|"<"|">"|"="   { AFFICHER("COMPARAISON"); }
 "+"|"-"|"*"|"/"              { AFFICHER("OPERATEUR"); }
-"("|")"|"["|"]"|","|";"|":"  { AFFICHER("SEPARATEUR"); }
+"["             { AFFICHER("CROCHET_OUVRANT"); }
+"]"             { AFFICHER("CROCHET_FERMANT"); }
+"("             { AFFICHER("PARENTHESE_OUVRANTE"); }
+")"             { AFFICHER("PARENTHESE_FERMANTE"); }
+";"             { AFFICHER("POINT_VIRGULE"); }
+":"             { AFFICHER("DEUX_POINTS"); }
+","             { AFFICHER("VIRGULE"); }
 
 [ \t\r\n]+      { /* ignorer les espaces */ }
-.               { printf("Ligne %d : ERREUR LEXICALE (%s)\n", yylineno, yytext); }
+[\xC2-\xF4][\x80-\xBF]+ |
+.               { printf("Ligne %d : ERREUR LEXICALE : caractere interdit (%s)\n", yylineno, yytext); erreurs++; }
 %%
-int main(void) { yylex(); return 0; }
+int main(void) {
+    yylex();
+    return erreurs ? 1 : 0;
+}
