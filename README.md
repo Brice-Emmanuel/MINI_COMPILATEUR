@@ -23,22 +23,27 @@ git clone https://github.com/Brice-Emmanuel/MINI_COMPILATEUR.git
 cd MINI_COMPILATEUR
 ```
 
-### 5. Avant de travailler
+### 5. Créer sa branche (une seule fois)
 ```bash
-git pull
+git checkout -b prenom-tache
 ```
 
-### 6. Après avoir travaillé
+### 6. Avant de travailler
+```bash
+git checkout prenom-tache
+git pull --no-rebase --no-edit origin main
+```
+
+### 7. Envoyer son travail
 ```bash
 git add .
-git commit -m "Ce que j'ai fait"
-git pull --no-rebase --no-edit
-git push
+git commit -m "Ce que j ai fait"
+git push -u origin prenom-tache
 ```
 
-Au push : Username = ton pseudo GitHub, Password = ton token
-(https://github.com/settings/tokens/new, cocher "repo").
-Ne partagez jamais votre token.
+### 8. Partie terminée
+Sur GitHub : "Compare & pull request". Ne jamais pousser sur main.
+Le mot de passe du push est votre token (case "repo").
 
 ## Organisation
 - `src/` : lexer.l (Flex), parser.y (Bison), table des symboles (C)
