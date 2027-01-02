@@ -1,0 +1,10 @@
+i : Entier;
+a : Tableau[0] de Entier;
+b : Tableau[2.5] de Entier;
+c : Tableau[i] de Entier;
+t : Tableau[5] de Entier;
+t[2.5] <- 1;
+i[0] <- 1;
+x <- 3;
+t <- 4;
+i : Reel;
