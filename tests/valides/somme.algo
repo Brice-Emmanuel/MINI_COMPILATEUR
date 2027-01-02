@@ -1,0 +1,11 @@
+Algorithme SommeTableau
+Variables
+  T : Tableau[5] de Entier;
+  i, somme : Entier;
+Debut
+  somme <- 0;
+  Pour i <- 0 JusquA 4 Faire
+    Lire(T[i]); somme <- somme + T[i];
+  FinPour;
+  Ecrire(somme);
+Fin
